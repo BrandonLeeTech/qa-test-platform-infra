@@ -1,24 +1,24 @@
 # QA Test Platform Infrastructure
 
-這個 repository 用來建立獨立的自動化測試執行平台，不存放產品 test case，也不取代既有 Jenkins 或遠端 Selenium Grid。
+This repository builds an independent platform for running automated tests. It does not store product test cases or replace the existing Jenkins or remote Selenium Grid setup.
 
-第一階段的目標：
+Phase 1 goals:
 
-1. 保留 `Jenkins -> remote Selenium Grid` 正式流程。
-2. 在本地 Kubernetes 建立備援 Selenium Grid。
-3. 由 Jenkins 或人工在測試開始前選擇 remote/local Grid。
-4. 後續再用 Kubernetes Job 執行 pytest runner。
-5. Terraform 只負責未來的雲端基礎設施，不管理每一次短生命週期測試 Job。
+1. Keep the existing `Jenkins -> remote Selenium Grid` production workflow.
+2. Set up a fallback Selenium Grid on local Kubernetes.
+3. Let Jenkins or an operator select the remote or local Grid before a test starts.
+4. Add a Kubernetes Job to run the pytest runner in a later phase.
+5. Use Terraform only for future cloud infrastructure; it will not manage short-lived test Jobs.
 
 ## Responsibilities
 
 | Layer | Responsibility |
 |---|---|
-| Jenkins | 測試入口、排程、參數與 Grid 選擇 |
-| pytest repository | Test case、fixture、assertion 與 runner image |
-| Selenium Grid | 接收 WebDriver session 並分配 browser node |
-| Kubernetes / Helm | 部署、重啟、擴展與回收本地 Grid 元件 |
-| Terraform | 建立雲端 network、cluster、registry、storage 與 IAM |
+| Jenkins | Test entry point, scheduling, parameters, and Grid selection |
+| pytest repository | Test cases, fixtures, assertions, and runner image |
+| Selenium Grid | Accepts WebDriver sessions and assigns browser nodes |
+| Kubernetes / Helm | Deploy, restart, scale, and clean up local Grid components |
+| Terraform | Creates cloud networking, clusters, registries, storage, and IAM resources |
 
 ## Repository layout
 
